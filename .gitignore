@@ -1,0 +1,27 @@
+# Maven / Gradle build folder
+/target/
+!/src/
+*.class
+
+# Eclipse / IntelliJ IDEA
+/.idea/
+/*.iml
+/.classpath
+/.project
+/.settings/
+/.vscode/
+
+# Logs
+*.log
+
+# OS system files
+.DS_Store
+Thumbs.db
+
+# Environment / credentials (if any)
+*.env
+application-local.properties
+application-*.yml
+
+# Temporary files
+*.tmp
