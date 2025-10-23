@@ -39,7 +39,7 @@ public class CustomerUniqueConstraintTest {
 
     @BeforeEach
     void cleanDb() {
-        // Delete dependent tables first to avoid FK constraint issues
+        
         jdbcTemplate.execute("DELETE FROM transaction_details");
         accountRepository.deleteAll();
         customerRepository.deleteAll();
@@ -57,6 +57,7 @@ public class CustomerUniqueConstraintTest {
         customer.setEmail("test@gmail.com");
         customer.setPhoneNumber("9876543210");
         customer.setAge(22);
+        customer.setPin("1234");
         return customer;
     }
 
@@ -72,7 +73,7 @@ void testDuplicateEmail() throws Exception {
             .contentType(MediaType.APPLICATION_JSON)
             .content(asJson(duplicate)))
             .andExpect(status().isBadRequest())
-            .andExpect(content().string("Email already exists"));  // updated
+            .andExpect(content().string("Email already exists"));  
 }
 
 @Test
@@ -87,7 +88,7 @@ void testDuplicatePhoneNumber() throws Exception {
             .contentType(MediaType.APPLICATION_JSON)
             .content(asJson(duplicate)))
             .andExpect(status().isBadRequest())
-            .andExpect(content().string("Phone number already exists")); // updated
+            .andExpect(content().string("Phone number already exists")); 
 }
 
 @Test
@@ -102,7 +103,7 @@ void testDuplicateAadhar() throws Exception {
             .contentType(MediaType.APPLICATION_JSON)
             .content(asJson(duplicate)))
             .andExpect(status().isBadRequest())
-            .andExpect(content().string("Aadhar number already exists")); // updated
+            .andExpect(content().string("Aadhar number already exists")); 
 }
 
 }

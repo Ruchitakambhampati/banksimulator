@@ -20,42 +20,30 @@ public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long accountId;
-
-    
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
-
     @NotBlank(message = "Account type is required")
     private String accountType;
-
     @NotBlank(message = "Bank name is required")
     private String bankName;
-
     @NotBlank(message = "Branch is required")
     private String branch;
-
     @PositiveOrZero(message = "Balance cannot be negative")
     private double balance;
-
     @NotBlank(message = "Status is required")
     private String status;
-
     @NotBlank(message = "Account number is required")
     @Pattern(regexp = "^[0-9]{10,16}$", message = "Account number must be 10–16 digits")
     private String accountNumber;
-
     @NotBlank(message = "IFSC code is required")
     @Pattern(regexp = "^[A-Z]{4}0[A-Z0-9]{6}$", message = "Invalid IFSC code format")
     private String ifscCode;
-
     @NotBlank(message = "Name on account is required")
     private String nameOnAccount;
-
     @NotBlank(message = "Phone number is required")
     @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be 10 digits")
     private String phoneLinkedWithBank;
-
     @PositiveOrZero(message = "Saving amount cannot be negative")
     private double savingAmount;
 

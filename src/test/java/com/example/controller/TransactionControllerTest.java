@@ -37,12 +37,13 @@ public class TransactionControllerTest {
         mockTxn.setTransactionAmount(500.0);
         mockTxn.setReceiverBy("Transferred to 20202020");
 
-        Mockito.when(transactionService.transfer("10101010", "20202020", 500.0))
+        Mockito.when(transactionService.transfer("10101010", "20202020", 500.0, "1234"))
                 .thenReturn(mockTxn);
 
         String json = "{ \"senderAccountNumber\": \"10101010\", " +
                       "\"receiverAccountNumber\": \"20202020\", " +
-                      "\"amount\": 500 }";
+                      "\"amount\": 500, " +
+                      "\"pin\": \"1234\" }";
 
         mockMvc.perform(post("/transactions/transfer")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -55,12 +56,13 @@ public class TransactionControllerTest {
 
     @Test
     public void testTransferFailure_InsufficientBalance() throws Exception {
-        Mockito.when(transactionService.transfer("10101010", "20202020", 10000.0))
+        Mockito.when(transactionService.transfer("10101010", "20202020", 10000.0, "1234"))
                 .thenThrow(new InsufficientBalanceException("Insufficient balance in sender account"));
 
         String json = "{ \"senderAccountNumber\": \"10101010\", " +
                       "\"receiverAccountNumber\": \"20202020\", " +
-                      "\"amount\": 10000 }";
+                      "\"amount\": 10000, " +
+                      "\"pin\": \"1234\" }";
 
         mockMvc.perform(post("/transactions/transfer")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -69,35 +71,37 @@ public class TransactionControllerTest {
                 .andExpect(jsonPath("$.message").value("Insufficient balance in sender account"));
     }
 
-   @Test
-public void testTransferFailure_SenderNotFound() throws Exception {
-    Mockito.when(transactionService.transfer("00000000", "20202020", 500.0))
-            .thenThrow(new SenderNotFoundException("Sender account not found: 00000000"));
+    @Test
+    public void testTransferFailure_SenderNotFound() throws Exception {
+        Mockito.when(transactionService.transfer("00000000", "20202020", 500.0, "1234"))
+                .thenThrow(new SenderNotFoundException("Sender account not found: 00000000"));
 
-    String json = "{ \"senderAccountNumber\": \"00000000\", " +
-                  "\"receiverAccountNumber\": \"20202020\", " +
-                  "\"amount\": 500 }";
+        String json = "{ \"senderAccountNumber\": \"00000000\", " +
+                      "\"receiverAccountNumber\": \"20202020\", " +
+                      "\"amount\": 500, " +
+                      "\"pin\": \"1234\" }";
 
-    mockMvc.perform(post("/transactions/transfer")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(json))
-            .andExpect(status().isNotFound()) // ✅ changed from isBadRequest() to isNotFound()
-            .andExpect(jsonPath("$.message").value("Sender account not found: 00000000"));
-}
+        mockMvc.perform(post("/transactions/transfer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Sender account not found: 00000000"));
+    }
 
-@Test
-public void testTransferFailure_ReceiverNotFound() throws Exception {
-    Mockito.when(transactionService.transfer("10101010", "99999999", 500.0))
-            .thenThrow(new ReceiverNotFoundException("Receiver account not found: 99999999"));
+    @Test
+    public void testTransferFailure_ReceiverNotFound() throws Exception {
+        Mockito.when(transactionService.transfer("10101010", "99999999", 500.0, "1234"))
+                .thenThrow(new ReceiverNotFoundException("Receiver account not found: 99999999"));
 
-    String json = "{ \"senderAccountNumber\": \"10101010\", " +
-                  "\"receiverAccountNumber\": \"99999999\", " +
-                  "\"amount\": 500 }";
+        String json = "{ \"senderAccountNumber\": \"10101010\", " +
+                      "\"receiverAccountNumber\": \"99999999\", " +
+                      "\"amount\": 500, " +
+                      "\"pin\": \"1234\" }";
 
-    mockMvc.perform(post("/transactions/transfer")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(json))
-            .andExpect(status().isNotFound()) // ✅ changed from isBadRequest() to isNotFound()
-            .andExpect(jsonPath("$.message").value("Receiver account not found: 99999999"));
-}
+        mockMvc.perform(post("/transactions/transfer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Receiver account not found: 99999999"));
+    }
 }

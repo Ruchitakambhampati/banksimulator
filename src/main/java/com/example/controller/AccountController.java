@@ -72,6 +72,25 @@ public class AccountController {
         return ResponseEntity.ok(dtoList);
     }
 
+    
+    @GetMapping("/customer/{customerId}")
+    public ResponseEntity<List<AccountDTO>> getAccountsByCustomer(@PathVariable Integer customerId) {
+    logger.info("GET /accounts/customer/{} called", customerId);
+    try {
+        List<AccountDTO> dtoList = accountService.getAllAccounts().stream()
+            .filter(a -> a.getCustomer() != null && a.getCustomer().getCustomerId() != null
+                && a.getCustomer().getCustomerId().equals(customerId))
+            .map(this::mapToDTO)
+            .collect(Collectors.toList());
+        return ResponseEntity.ok(dtoList);
+    } catch (Exception e) {
+        logger.error("Error in getAccountsByCustomer: {}", e.getMessage(), e);
+        
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body(List.of(new AccountDTO(0L, "", "", "", "", 0.0, "", "", "", "", 0.0, null)));
+    }
+    }
+
    
     @PutMapping("/update/{id}/balance")
     public ResponseEntity<?> updateBalance(
@@ -132,6 +151,11 @@ public class AccountController {
         public MessageResponse(String message) { this.message = message; }
         public String getMessage() { return message; }
         public void setMessage(String message) { this.message = message; }
+    }
+
+    @GetMapping("/ping")
+    public ResponseEntity<String> ping() {
+        return ResponseEntity.ok("pong");
     }
 }
 

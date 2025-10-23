@@ -76,7 +76,9 @@ public class Customer {
     private String gender;
     private String fatherName;
     private String motherName;
-
+ @Pattern(regexp = "\\d{4}", message = "PIN must be exactly 4 digits")
+@Column(nullable = false, length = 4)
+private String pin;
     
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Account> accounts;
@@ -138,4 +140,6 @@ public class Customer {
 
     public List<Account> getAccounts() { return accounts; }
     public void setAccounts(List<Account> accounts) { this.accounts = accounts; }
+    public String getPin() { return pin; }
+public void setPin(String pin) { this.pin = pin; }
 }

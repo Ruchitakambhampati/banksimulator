@@ -107,8 +107,6 @@ public class AccountControllerTest {
                 .andExpect(jsonPath("$.accountId").value(1))
                 .andExpect(jsonPath("$.bankName").value("HDFC"));
     }
-
- 
     @Test
     void testGetAccountById_NotFound() throws Exception {
         Mockito.when(accountService.getAccountById(999L)).thenReturn(null);
@@ -117,8 +115,6 @@ public class AccountControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Account not found with id 999"));
     }
-
-   
     @Test
     void testGetAllAccounts() throws Exception {
         List<Account> list = Arrays.asList(account);
@@ -129,7 +125,6 @@ public class AccountControllerTest {
                 .andExpect(jsonPath("$[0].bankName").value("HDFC"));
     }
 
-   
     @Test
     void testUpdateBalance_Success() throws Exception {
         Mockito.when(accountService.updateBalance(eq(1L), eq(2000.0))).thenReturn(true);
